@@ -1,4 +1,4 @@
-import { getClickMod, getBal, setBal, syncVehiclePrices, checkLevel } from "./scr.js";
+import { getClickMod, getBal, setBal, syncVehiclePrices, checkLevel, getIncome } from "./scr.js";
 import { abbreviateNumber, animateWindowClose, animateWindowOpen, getI18n } from "./utilities.js";
 import { calculateTotalCapacity, getFarePerPax } from "./paxUtils.js";
 import { showNotif } from "./notifs.js";
@@ -74,7 +74,7 @@ function calculateLevelProgress(xp) {
       showNotif(
         getI18n("notif-reward-title"),
         getI18n("notif-reward-text", abbreviateNumber(moneyReward), previousLevel),
-        "notif-reward"
+        "notif-reward", true
       );
       populateVhclData();
       populateUpgrData();
@@ -91,8 +91,8 @@ function calculateLevelProgress(xp) {
 }
 
 function calculateMoneyReward(level) {
-  const baseReward = 100;
-  return baseReward * Math.pow(1.12, level - 1);
+  const baseReward = getIncome() * (level * 50);
+  return baseReward;
 }
 
 function displayData() {
